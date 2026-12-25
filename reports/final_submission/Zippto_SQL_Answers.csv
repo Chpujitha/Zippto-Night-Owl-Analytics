@@ -1,0 +1,13 @@
+Question_No,Business_Question,SQL_Answer,SQL_Query_Reference,Validation_Note
+Q1,Total cleaned delivered orders (all 16 weeks),"316,981",sql/03_business_questions.sql [Q01_DELIVERED_ORDERS_16W],Exact match vs Phase 3
+Q2,Net GMV by city since launch (ranked),"1. Bengaluru: ₹32,123,771.74; 2. Mumbai: ₹29,164,027.49; 3. Gurugram: ₹17,017,372.66; 4. Hyderabad: ₹16,815,852.52",sql/03_business_questions.sql [Q02_NET_GMV_BY_CITY],Exact match vs Phase 3
+Q3,Night order share since launch (%),"16.8904% (29,343 / 173,726)",sql/03_business_questions.sql [Q03_NIGHT_ORDER_SHARE],Exact match vs Phase 3
+Q4,Average Order Value (gross GMV): Night vs Day,Night: ₹475.08 | Day: ₹575.30,sql/03_business_questions.sql [Q04_AOV_NIGHT_VS_DAY],Exact match vs Phase 3
+Q5,On-time delivery %: Night vs Day,Night: 80.31% (15m SLA) | Day: 66.58% (10m SLA),sql/03_business_questions.sql [Q05_ONTIME_PCT_NIGHT_VS_DAY],Different SLAs — not directly comparable
+Q6,Contribution margin per order: Night vs Day,"Night Var CM: ₹1,429,286.57 (₹48.71/ord) | Fixed: ₹2,060,800.00 | Night Total CM: ₹-631,513.43 (₹-21.52/ord) | Day Total CM: ₹14,030,313.76 (₹97.17/ord)",sql/03_business_questions.sql [Q06_CONTRIBUTION_MARGIN_NIGHT_VS_DAY],Exact match vs Phase 3
+Q7,City with most negative night CM per order,Hyderabad: ₹-52.14/ord (Gurugram: ₹-50.65; Mumbai: ₹-9.41; Bengaluru: ₹-1.77),sql/03_business_questions.sql [Q07_CITY_NIGHT_CM_WORST],Exact match vs Phase 3
+Q8,Night repeat customer rate,"85.7159% (7,687 / 8,968)",sql/03_business_questions.sql [Q08_NIGHT_REPEAT_RATE],Exact match vs Phase 3
+Q9,Refund rate %: Night vs Day (parent-attributed),Night: 2.7188% | Day: 1.8104%,sql/03_business_questions.sql [Q09_REFUND_RATE_NIGHT_VS_DAY],Exact match vs Phase 3
+Q10,Duplicate order rows removed,"Non-test removed: 3,685 (exact: 1,127, near-equiv: 2,558) | Raw dup ID groups incl. 17 test groups: 3,702",sql/03_business_questions.sql [Q10_DUPLICATES_REMOVED],Audited from Phase 2 cleaning_summary.json
+Q11,Raw order rows with UTC timestamps,"102,224",sql/03_business_questions.sql [Q11_RAW_UTC_ROWS],Audited from raw orders.csv (legacy_pos)
+Q12,"Experiment: Free Delivery vs Control (all 42,000 users)","Free: 0.746706 ord/usr (15,754 ord, 21.5281% conv, ₹27.82 var CM/usr) | Control: 0.650129 ord/usr (13,589 ord, 21.1750% conv, ₹40.30 var CM/usr) | Lift: +14.8550%",sql/04_experiment_analysis.sql [EXP_FULL_METRICS],Exact match vs Phase 3

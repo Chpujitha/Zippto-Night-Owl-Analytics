@@ -1,0 +1,5 @@
+cohort_scope,customer_segment,customers,customers_who_ordered_daytime_sl,pct_who_ordered_daytime_sl,total_day_orders_sl,avg_day_orders_per_customer_sl,avg_day_orders_per_day_buyer_sl,avg_day_gmv_per_customer_sl_inr,avg_night_orders_per_customer_sl,avg_total_orders_per_customer_sl
+"All 42,000 Registered Customers",Night Customer (>=1 Night Order SL),8968,7740,86.30686886708297,30842,3.4391168599464765,3.9847545219638243,1976.5446788581623,3.2719669937555755,6.711083853702052
+"All 42,000 Registered Customers",Non-Night Customer (0 Night Orders SL),33032,28612,86.61903608621942,113541,3.437303221118915,3.9683000139801483,1978.0212672559942,0.0,3.437303221118915
+Active Customers Since Launch (Ordered >=1 Day or Night),Night Customer (>=1 Night Order SL),8968,7740,86.30686886708297,30842,3.4391168599464765,3.9847545219638243,1976.5446788581623,3.2719669937555755,6.711083853702052
+Active Customers Since Launch (Ordered >=1 Day or Night),Non-Night Customer (0 Night Orders SL),28612,28612,100.0,113541,3.9683000139801483,3.9683000139801483,2283.5872535998883,0.0,3.9683000139801483

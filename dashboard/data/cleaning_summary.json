@@ -1,0 +1,216 @@
+{
+  "pipeline_script": "notebooks/phase2_clean_data.py",
+  "raw_archive": {
+    "path": "data\\raw\\Zippto-Dataset.zip",
+    "size_bytes": 9098609,
+    "sha256_before": "51695f151f550dbf3268389acac242c2fae7973002977125c353b34df342946e",
+    "sha256_after": "51695f151f550dbf3268389acac242c2fae7973002977125c353b34df342946e",
+    "unchanged": true
+  },
+  "row_accounting": {
+    "raw_orders_rows": 340249,
+    "raw_exact_dups_incl_test": 1133,
+    "raw_order_id_dups_incl_test": 3702,
+    "test_rows_excluded": 917,
+    "production_rows_before_dedup": 339332,
+    "duplicate_rows_removed_non_test": 3685,
+    "exact_duplicate_rows_removed_non_test": 1127,
+    "near_duplicate_rows_removed_non_test": 2558,
+    "unresolved_conflict_rows_quarantined": 0,
+    "cleaned_delivered_orders": 316981,
+    "cleaned_cancelled_orders": 8661,
+    "cleaned_refunds": 10005,
+    "unexpected_status_rows": 0,
+    "reconciled_total_check": 340249
+  },
+  "timestamps_and_timezones": {
+    "raw_utc_rows_legacy_pos": 102224,
+    "raw_ist_rows_app": 238025,
+    "unknown_source_system_rows": 0,
+    "legacy_pos_rows_missing_Z_suffix": 0,
+    "app_rows_unexpectedly_with_Z_suffix": 0,
+    "invalid_timestamp_rows": 0
+  },
+  "cities_and_stores": {
+    "rows_with_city_corrected": 102359,
+    "rows_with_raw_spelling_unchanged": 237890,
+    "missing_store_id_rows": 0,
+    "unmapped_city_alias_rows": 0,
+    "true_store_city_conflict_rows": 0,
+    "unresolved_city_rows_total": 0,
+    "unique_raw_cities": 13,
+    "unique_standardized_cities": 4,
+    "city_correction_log": [
+      {
+        "city_raw": "bengaluru ",
+        "city_standardized": "Bengaluru",
+        "row_count": 11624
+      },
+      {
+        "city_raw": "Bangalore",
+        "city_standardized": "Bengaluru",
+        "row_count": 11578
+      },
+      {
+        "city_raw": "BLR",
+        "city_standardized": "Bengaluru",
+        "row_count": 11501
+      },
+      {
+        "city_raw": "Gurgaon",
+        "city_standardized": "Gurugram",
+        "row_count": 9228
+      },
+      {
+        "city_raw": "gurugram",
+        "city_standardized": "Gurugram",
+        "row_count": 9088
+      },
+      {
+        "city_raw": "hyderabad ",
+        "city_standardized": "Hyderabad",
+        "row_count": 9041
+      },
+      {
+        "city_raw": "Hyd",
+        "city_standardized": "Hyderabad",
+        "row_count": 9035
+      },
+      {
+        "city_raw": "Bombay",
+        "city_standardized": "Mumbai",
+        "row_count": 15687
+      },
+      {
+        "city_raw": "mumbai",
+        "city_standardized": "Mumbai",
+        "row_count": 15577
+      }
+    ],
+    "store_rider_city_mismatches": 0,
+    "store_customer_city_mismatches_non_test": 0
+  },
+  "test_orders": {
+    "test_rows_excluded": 917,
+    "test_rows_matching_C_TEST_QA": 917,
+    "is_test_true_but_not_C_TEST_QA": 0,
+    "C_TEST_QA_but_is_test_false": 0,
+    "test_duplicate_order_ids": 17,
+    "test_exact_duplicate_rows": 6,
+    "test_status_breakdown": {
+      "DELIVERED": 886,
+      "CANCELLED": 31
+    },
+    "production_rows_remaining_before_dedup": 339332
+  },
+  "duplicates_non_test": {
+    "duplicate_order_ids_found": 3685,
+    "rows_in_duplicate_groups": 7370,
+    "exact_duplicate_groups": 1127,
+    "exact_duplicate_rows_removed": 1127,
+    "near_duplicate_equivalent_groups": 2558,
+    "near_duplicate_rows_removed": 2558,
+    "near_duplicate_breakdown": {
+      "diff_city_spelling_only": 1015,
+      "diff_tz_format_only_same_ist": 774,
+      "diff_both_city_and_tz_same_ist": 769
+    },
+    "total_duplicate_rows_removed": 3685,
+    "unresolved_conflict_groups": 0,
+    "unresolved_conflict_rows_quarantined": 0,
+    "removed_by_status_and_reason": {
+      "CANCELLED__exact_raw_duplicate": 37,
+      "CANCELLED__near_dup_city_and_tz_equivalent_after_std": 19,
+      "CANCELLED__near_dup_city_spelling_only": 26,
+      "CANCELLED__near_dup_tz_format_equivalent_after_ist": 19,
+      "DELIVERED__exact_raw_duplicate": 1048,
+      "DELIVERED__near_dup_city_and_tz_equivalent_after_std": 726,
+      "DELIVERED__near_dup_city_spelling_only": 958,
+      "DELIVERED__near_dup_tz_format_equivalent_after_ist": 729,
+      "REFUNDED__exact_raw_duplicate": 42,
+      "REFUNDED__near_dup_city_and_tz_equivalent_after_std": 24,
+      "REFUNDED__near_dup_city_spelling_only": 31,
+      "REFUNDED__near_dup_tz_format_equivalent_after_ist": 26
+    }
+  },
+  "refund_validation": {
+    "cleaned_refund_rows": 10005,
+    "unmatched_refund_rows": 0,
+    "refund_lag_hours_min": 6.0,
+    "refund_lag_hours_median": 6.0,
+    "refund_lag_hours_max": 6.0,
+    "refund_ts_crossing_night_day_boundary": 4303,
+    "refund_ts_crossing_launch_boundary": 33,
+    "refunds_exceeding_parent_gmv": 0
+  },
+  "cost_preparation": {
+    "delivered_rider_cost_missing_rows": 0,
+    "packaging_cost_per_order_inr": 7.0,
+    "night_store_cost_per_store_per_night_inr": 2300.0,
+    "night_enabled_stores": 16,
+    "launch_date_ist": "2026-09-28",
+    "final_delivered_order_date_ist": "2026-11-22",
+    "nights_since_launch": 56,
+    "expected_store_nights": 896,
+    "store_night_calendar_rows": 896,
+    "store_nights_with_zero_orders": 0,
+    "non_night_store_night_orders_since_launch": 0
+  },
+  "date_ranges_ist": {
+    "delivered_min": "2026-08-03 06:00:31",
+    "delivered_max": "2026-11-22 23:59:33",
+    "cancelled_min": "2026-08-03 07:24:45",
+    "cancelled_max": "2026-11-22 23:48:35",
+    "refund_own_ts_min": "2026-08-03 13:11:41",
+    "refund_own_ts_max": "2026-11-23 05:03:47"
+  },
+  "important_delivered_col_nulls": {
+    "order_id": 0,
+    "customer_id": 0,
+    "store_id": 0,
+    "rider_id": 0,
+    "city": 0,
+    "created_at_ist": 0,
+    "order_date_ist": 0,
+    "order_hour_ist": 0,
+    "is_night": 0,
+    "is_since_launch": 0,
+    "gmv": 0,
+    "discount": 0,
+    "delivery_fee": 0,
+    "promised_minutes": 0,
+    "delivered_minutes": 0,
+    "rider_cost_per_order": 0,
+    "night_enabled": 0
+  },
+  "validation_checks": {
+    "row_count_reconciliation_exact": true,
+    "zero_invalid_timestamps": true,
+    "zero_unknown_source_systems": true,
+    "zero_legacy_pos_missing_Z": true,
+    "zero_app_with_Z": true,
+    "zero_unresolved_city_rows": true,
+    "zero_store_rider_city_mismatches": true,
+    "zero_store_customer_city_mismatches_nontest": true,
+    "test_flag_matches_C_TEST_QA_100pct": true,
+    "zero_test_rows_in_cleaned_delivered": true,
+    "zero_duplicate_order_ids_in_cleaned_delivered": true,
+    "zero_duplicate_order_ids_in_cleaned_cancelled": true,
+    "zero_duplicate_order_ids_in_cleaned_refunds": true,
+    "zero_unresolved_duplicate_conflicts": true,
+    "zero_unexpected_statuses": true,
+    "zero_nulls_in_important_delivered_cols": true,
+    "zero_negative_gmv_in_cleaned_delivered": true,
+    "zero_discount_gt_gmv_in_cleaned_delivered": true,
+    "all_refunds_negative_gmv": true,
+    "all_refunds_had_R_suffix": true,
+    "zero_unmatched_refunds": true,
+    "zero_refunds_exceeding_parent_gmv": true,
+    "all_rider_cost_joins_succeeded": true,
+    "zero_non_night_store_night_orders": true,
+    "store_night_calendar_complete": true,
+    "store_night_calendar_unique_keys": true,
+    "raw_zip_sha256_unchanged": true
+  },
+  "all_checks_passed": true
+}
