@@ -9,10 +9,12 @@ An end-to-end, reproducible analytics project evaluating the **profitability, un
 
 ## Live Dashboard & Submission Links
 
-- **Deployed Streamlit Dashboard:** `[INSERT PUBLIC STREAMLIT URL AFTER DEPLOYMENT]`
-- **Final Competition Report:** [`reports/final_submission/Zippto_Final_Competition_Report.md`](reports/final_submission/Zippto_Final_Competition_Report.md)
-- **One-Page CFO Memo:** [`reports/final_submission/Zippto_CFO_Memo.md`](reports/final_submission/Zippto_CFO_Memo.md)
+- **Live Streamlit Dashboard (Streamlit Community Cloud):** https://chpujitha-zippto-night-owl-analytics-dashboardapp-wiorua.streamlit.app/
+- **Public GitHub Repository:** https://github.com/Chpujitha/Zippto-Night-Owl-Analytics
+- **Final Competition Report (PDF):** [`reports/final_submission/Zippto_Final_Competition_Report.pdf`](reports/final_submission/Zippto_Final_Competition_Report.pdf) *(Source: [Markdown](reports/final_submission/Zippto_Final_Competition_Report.md))*
+- **One-Page CFO Memo (PDF):** [`reports/final_submission/Zippto_CFO_Memo.pdf`](reports/final_submission/Zippto_CFO_Memo.pdf) *(Source: [Markdown](reports/final_submission/Zippto_CFO_Memo.md))*
 - **AI Judgment Report:** [`reports/final_submission/Zippto_AI_Judgment_Report.md`](reports/final_submission/Zippto_AI_Judgment_Report.md)
+- **Final SQL Answer Table:** [`reports/final_submission/Zippto_SQL_Answers.csv`](reports/final_submission/Zippto_SQL_Answers.csv)
 
 ---
 
@@ -76,14 +78,20 @@ reports/final_submission/        ──▶ Final report, CFO memo, AI judgment, 
 ```text
 Zippto-Night-Owl-Analytics/
 ├── dashboard/                  # 8-page Streamlit app (app.py, charts.py, data_loader.py)
+│   └── data/                   # 10 safe, aggregated CSV/JSON summary files (~101 KB)
 ├── data/
-│   ├── raw/                    # Untouched Zippto-Dataset.zip (do not modify)
-│   └── processed/              # Cleaned Phase 2 tables & Phase 3 KPI CSV/JSON outputs
-├── docs/                       # Phase 1–3 audit, methodology, and validation reports
-├── notebooks/                  # Reproducible Python scripts (Phase 1, 2, and 3)
+│   ├── raw/                    # Untouched Zippto-Dataset.zip (ignored by Git)
+│   └── processed/              # Cleaned tables & KPI outputs (only summary JSONs tracked)
+├── docs/                       # Phase 1–6 audit, methodology, validation & SQL docs
+├── notebooks/                  # Reproducible Python scripts (Phases 1, 2, 3, and 6)
 ├── reports/
-│   └── final_submission/       # Competition report, CFO memo, AI judgment, checklist
-├── sql/                        # Reserved for standalone SQL queries
+│   └── final_submission/       # Final report (MD/PDF), CFO memo (MD/PDF), AI report, SQL CSV, checklist
+├── sql/                        # 5 verified SQLite SQL scripts:
+│   ├── 01_create_tables.sql        # Relational schema (11 tables, PKs, FKs, CHECKs, indexes)
+│   ├── 02_data_validation.sql      # Row counts, key uniqueness & integrity checks
+│   ├── 03_business_questions.sql   # Official SQL answers for Q1–Q12
+│   ├── 04_experiment_analysis.sql  # 12-metric A/B readout, balance, A/A & weekly lift
+│   └── 05_additional_analysis.sql  # Store-level P&L, hourly demand, promos & customer overlap
 └── README.md                   # Project overview (this file)
 ```
 
@@ -102,9 +110,10 @@ Zippto-Night-Owl-Analytics/
 2. **Business Analysis & Experimentation (`notebooks/phase3_analysis.py`):**
    - Calculated all 12 competition questions, independently cross-validated in SQLite.
    - Evaluated the A/B test using **intention-to-treat** (`42,000` assigned users), city balance (`p = 0.492`), pre-launch A/A check (`p = 0.826`), customer-level AOV, Welch/Mann-Whitney/z-tests, 95% CIs, exploratory weekly trends, and causal ITT daytime cannibalization analysis.
-3. **Interactive Dashboard (`dashboard/app.py`):**
+3. **Interactive Dashboard (`dashboard/app.py` — Deployed on Streamlit Community Cloud):**
    - **8 pages:** Executive Overview, Business Performance, Night vs Day Analysis, City Profitability, Experiment Analysis, Customer Behaviour, Data Quality, Business Recommendations.
    - High-contrast Plotly charts, Indian currency (`₹`) formatting, consistent `ZIPPTO – NIGHT OWL ANALYTICS` branding, and explicit SLA caveats.
+   - Loads **10 safe, aggregated summary files** from `dashboard/data/` (no raw or customer-level data).
 
 ---
 
@@ -145,11 +154,12 @@ Zippto-Night-Owl-Analytics/
 # 1. Install dependencies
 pip install -r dashboard/requirements.txt
 
-# 2. (Optional) Re-run analysis pipeline (requires data/raw/Zippto-Dataset.zip)
+# 2. (Optional) Re-run analysis & SQL pipelines (requires data/raw/Zippto-Dataset.zip)
 python notebooks/phase2_clean_data.py
 python notebooks/phase3_analysis.py
+python notebooks/phase6_sql_analysis.py
 
-# 3. Launch the interactive dashboard
+# 3. Launch the interactive dashboard locally
 streamlit run dashboard/app.py
 ```
 
@@ -160,4 +170,4 @@ streamlit run dashboard/app.py
 - Only `₹0` vs `₹25` delivery fees were tested; intermediate fees and minimum-order-value thresholds remain untested.
 - Post-launch data spans 8 weeks; longer observation is needed to verify long-run steady-state demand.
 - Corporate overhead, marketing, support, and payment gateway fees are outside `cost_sheet.json`.
-- Future work: city/store-level P&L modeling, standalone SQL scripts in `sql/`, multi-tier fee A/B tests, and public dashboard deployment.
+- Future work: city/store-level P&L optimization modeling and multi-tier fee/minimum-order-value A/B testing.
