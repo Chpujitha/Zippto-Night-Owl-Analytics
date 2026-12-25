@@ -170,16 +170,14 @@ st.markdown(
 
 def render_hero(title: str, subtitle: str, show_kicker: bool = True) -> None:
     kicker_html = f'<div class="hero-kicker">{BRAND_NAME}</div>' if show_kicker else ""
-    st.markdown(
-        f"""
-        <div class="hero-banner">
-            {kicker_html}
-            <div class="hero-title">{title}</div>
-            <div class="hero-subtitle">{subtitle}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    hero_html = (
+        f'<div class="hero-banner">'
+        f"{kicker_html}"
+        f'<div class="hero-title">{title}</div>'
+        f'<div class="hero-subtitle">{subtitle}</div>'
+        f"</div>"
     )
+    st.markdown(hero_html, unsafe_allow_html=True)
 
 
 def kpi_card(label: str, value: str, sub: str = "", variant: str = "") -> None:
